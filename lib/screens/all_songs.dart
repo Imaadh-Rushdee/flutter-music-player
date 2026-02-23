@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:my_app/items/song_item.dart';
 
-class AllSongs extends StatelessWidget{
+class AllSongs extends StatelessWidget {
+  final String totalSongs = "500";
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Colors.grey[900],
       appBar: AppBar(
@@ -15,26 +15,74 @@ class AllSongs extends StatelessWidget{
           "Songs",
           style: TextStyle(
             color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
           ),
         ),
         centerTitle: true,
       ),
-
       body: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: ListView(
-              children: [
-                SizedBox(height: 10),
-                SongItem(song_name: "Shape Of You", artist: "Ed Sheeran", time: "2:50", albumImage: "assets/images/album_art.jpg",)
-              ],
-            ),
+          SizedBox(height: 20),
+          Column(
+            children: [
+              // Top fixed area with total songs + shuffle button
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+                child: Row(
+                  children: [
+                    Text(
+                      "$totalSongs songs",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                        color: Colors.white,
+                      ),
+                    ),
+                    SizedBox(width: 230),
+                    Icon(Icons.shuffle, color: Colors.white, size: 20),
+                    SizedBox(width: 20),
+                    Icon(Icons.sort, color: Colors.white, size: 20),
+                  ],
+                ),
+              ),
+
+              // Scrollable song list
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                      SongItem(
+                        song_name: "Shape Of You",
+                        artist: "Ed Sheeran",
+                        time: "2:50",
+                        albumImage: "assets/images/album_art.jpg",
+                      ),
+                      SongItem(
+                        song_name: "Blinding Lights",
+                        artist: "The Weeknd",
+                        time: "3:20",
+                        albumImage: "assets/images/album_art.jpg",
+                      ),
+                      SongItem(
+                        song_name: "Levitating",
+                        artist: "Dua Lipa",
+                        time: "3:10",
+                        albumImage: "assets/images/album_art.jpg",
+                      ),
+                      // add more SongItems here...
+                      SizedBox(height: 100), // prevent last song from being hidden by bottom bar
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
+
+          // Bottom bar
           Positioned(
-            bottom: 60, // some padding from bottom
+            bottom: 60,
             left: 20,
             right: 20,
             child: Container(
@@ -48,6 +96,7 @@ class AllSongs extends StatelessWidget{
                 children: [
                   Icon(Icons.search, size: 30, color: Colors.white),
                   Icon(Icons.playlist_add_check, size: 30, color: Colors.white),
+                  Icon(Icons.play_circle, size: 30, color: Colors.white),
                   Icon(Icons.music_note, size: 30, color: Colors.white),
                 ],
               ),
@@ -55,7 +104,6 @@ class AllSongs extends StatelessWidget{
           ),
         ],
       ),
-
     );
   }
 }

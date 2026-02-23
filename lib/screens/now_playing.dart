@@ -133,6 +133,7 @@ class NowPlaying extends StatelessWidget {
                 children: [
                   Icon(Icons.search, size: 30, color: Colors.white),
                   Icon(Icons.playlist_add_check, size: 30, color: Colors.white),
+                  Icon(Icons.play_circle, size: 30, color: Colors.white),
                   Icon(Icons.music_note, size: 30, color: Colors.white),
                 ],
               ),
